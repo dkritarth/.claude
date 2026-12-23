@@ -54,3 +54,16 @@ plugins/plugin-catalog-cache.json
 .caveman-mode-active
 .caveman-statusline-suffix
 .caveman-history.jsonl
+skills/agents-sdk
+skills/cloudflare
+skills/cloudflare-email-service
+skills/cloudflare-one
+skills/cloudflare-one-migrations
+skills/durable-objects
+skills/markitdown-converter
+skills/sandbox-sdk
+skills/turnstile-spin
+skills/unslop
+skills/web-perf
+skills/workers-best-practices
+skills/wrangler

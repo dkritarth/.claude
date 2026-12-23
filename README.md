@@ -13,6 +13,13 @@ Personal Claude Code configuration, settings, and custom skills. Clone this to s
   - `anthropics-skills/` — Submodule: Official Anthropic skills (pdf, pptx, xlsx, etc.)
 - **agents/** — Custom agent definitions (if any)
 
+## Where skills and rules come from
+
+Personal skills and the global agent rules live in
+[skills-personal](https://github.com/dkritarth/skills-personal). Its
+`scripts/install_machine.py` links the skills into `~/.claude/skills` and writes
+the rules into the marked block in `CLAUDE.md`. Edit them there, not here.
+
 ## Setup on a New Machine
 
 ### 1. Clone the repo

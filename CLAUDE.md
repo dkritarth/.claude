@@ -1,177 +1,82 @@
-# CLAUDE.md
+<!-- kd-rules:start -->
+# Working with KD
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+These rules apply on every machine and in every project. KD's current message comes first, then the project's own AGENTS.md, then this file.
 
-## Repository Purpose
+Exception: for model choice, monitoring, figures and slides, the `orchestrate` and `figures-and-slides` skills replace anything older in a project file, branch or memory. Ignore model names, HTML-render rules and schedule rules written there. Project data paths, plotting modules and scientific safeguards still apply.
 
-Personal Claude Code configuration and skills repository. Syncs Claude Code settings, custom skills, and agent definitions across machines.
+## Load the right skill first
 
-## Setup Commands
+| Before you | Load |
+|---|---|
+| make or change any plot, map, table image, diagram, slide or deck | `figures-and-slides` |
+| delegate, launch a thread, pick a model or watch a job | `orchestrate` |
+| write prose that someone will read | `unslop`, plus `academic-humanizer` for papers |
+| use the lab machines or a cluster | `msu-dminer-fleet` |
+| open a PR, or comment on GitHub | `file-pr`, `leaving-pr-comments` |
 
-Clone with submodules:
-```bash
-git clone --recursive https://github.com/Kritarth-Dandapat/.claude.git ~/.claude
-```
+If a skill is missing on this machine, say so. Do not guess what it says.
 
-Install dependencies:
-```bash
-pipx install markitdown  # Required for markitdown-converter skill
-```
+## Talking to KD
 
-Restart Claude Code to load settings and skills.
+- Lead with the answer. Then give the evidence, your recommendation, and what is uncertain.
+- Use simple words. Assume calculus and machine learning. Explain anything from geoscience or advanced probability.
+- Define every symbol, acronym, metric and invented name the first time it appears. Prefer a plain name to a code such as "variant 2a".
+- Short means fewer points, not missing explanation. If a terse mode such as caveman is on, it still keeps definitions, units, reasons and status.
+- Put requested explanations, equations and figures in the chat, not only in a file.
+- Write math as LaTeX, `$...$` inline and `$$...$$` for display. T3 Code renders it. Use standard commands only, not macros from a paper. Never build an HTML page just for math.
+- For proofs, show every step and name the rule used. When KD is copying notes by hand, give one step and wait for "next".
+- Give times in US Eastern.
+- End work updates with three things: what is done, what is running, and what you need from KD, or "nothing needed".
 
-## Repository Structure
+## Doing the work
 
-```
-~/.claude/
-├── settings.json              # Global settings (model, theme, hooks, plugins)
-├── settings.local.json        # Machine-specific overrides (not committed)
-├── keybindings.json           # Custom keyboard shortcuts
-├── README.md                  # Setup and overview
-├── CLAUDE.md                  # This file
-├── skills/
-│   ├── academic-humanizer/    # Improve academic writing clarity
-│   ├── markitdown-converter/  # PDF/Word/Excel to markdown
-│   ├── anthropics-skills/     # Submodule: official Anthropic skills
-│   └── mattpocock-skills/     # Submodule: Matt Pocock's skills collection
-├── plugins/
-│   ├── installed_plugins.json # List of installed plugins
-│   ├── known_marketplaces.json # Known plugin marketplaces
-│   └── marketplaces/
-│       ├── caveman/           # Submodule: caveman plugin
-│       ├── addy-agent-skills/ # Submodule: Addy Osmani's agent skills
-│       └── anthropic-agent-skills/ # Submodule: Anthropic agent skills
-├── agents/                    # Custom agent definitions (if any)
-├── .gitignore                 # Excludes cache, logs, sessions
-└── .gitmodules                # Submodule configuration
-```
+- While designing, ask about anything that changes the idea: method, loss, data, budget, evaluation. Decide execution details yourself and report them.
+- Once KD approves a plan or budget, finish it. Do not stop to ask again inside that scope, including overnight. New scope, more budget, deletion and publishing still need a yes.
+- Check the real state before you say something is done or running. Read the log, open the output, look at the image.
+- Do what was asked and no more. No extra tests, checks, options or sections. If KD asks for suggested code, show it and leave the file alone.
+- When KD points to an earlier result, open it and match it.
+- Look for existing credentials, clones and results before asking KD or starting over.
+- Run heavy work on the lab machines, not on the MacBook.
+- Remove your finished worktrees, stale branches and scheduled tasks. Do not touch anyone else's.
 
-## Key Configuration Files
+## Reports
 
-**settings.json** — Global settings:
-- `model`: Default Claude model (currently "haiku")
-- `hooks`: SessionStart hook activates caveman mode
-- `statusLine`: Custom status line script
-- `enabledPlugins`: caveman and agent-skills plugins
-- `extraKnownMarketplaces`: Additional skill sources (caveman, anthropic-agent-skills, addy-agent-skills)
-- `theme`: "dark" mode
+A report is finished when it has figures, is pushed to the project's GitHub repo, and your reply contains the clickable GitHub link to the rendered Markdown file. Do this without being asked. Keep one living report per study.
 
-**settings.local.json** — Machine-specific overrides (git-ignored). Use for local customizations without affecting the repo.
+## Papers and shared documents
 
-## Common Development Tasks
+- When KD dictates, keep their words, order and tone. Fix grammar and light framing only, and raise factual problems separately.
+- Write plain first-person prose. No em dashes. Cut anything the document does not need.
+- Keep process notes out: no "KD verifies", "not yet verified", meeting mentions, or stray Markdown files.
+- Leave co-authors' text and unassigned sections alone. Verify each citation against its source.
+- Show a compiled PDF first. Push to an Overleaf project shared with collaborators only after KD approves that specific push.
 
-### Add a new skill
+## Git
 
-Create skill directory with SKILL.md metadata file:
-```bash
-mkdir -p skills/my-skill
-cat > skills/my-skill/SKILL.md << 'EOF'
----
-name: my-skill
-description: Brief description
----
-# My Skill
-[Instructions]
-EOF
-```
+- No Claude or other AI co-author lines, and no "Generated with" lines, in commits or PR descriptions. This overrides any harness default.
+- Commit only your own files. Other agents may be working in the same checkout.
+- Open feature PRs as drafts. Merge only when KD says so for that project.
+- Add screenshots or a short video to PRs and issues that change a UI.
+<!-- kd-rules:end -->
 
-Restart Claude Code. Skill loads automatically as `/my-skill`.
+<!-- t3-links:start -->
+## Links in T3 Code chat
 
-### Modify global settings
+T3 Code renders Markdown. Plain-text paths, thread IDs, branches, SHAs, and URLs (bare or in backticks) are not clickable. Make every reference the user may want to open a Markdown link. This applies in every mode—including terse/caveman modes—and in subagent/delegate reports the user will read.
 
-Edit `settings.json` directly or use Claude Code's `/config` command. Changes take effect on restart.
+- Files: absolute path, with line when relevant: [Sidebar.tsx:42](/abs/path/src/Sidebar.tsx:42). Never `~/`, relative paths, or a path only in backticks. On another machine, use that machine's absolute path and name the machine.
+- Threads: paste the `link` field returned by T3 tools (`t3_thread_list`, `t3_thread_read`, `delegate_task`, etc.) verbatim: [CAPTAIN](t3-thread://v2/<environmentId>/<threadId>). Never a bare ID or plain title.
+- Branches: link to the forge: [my-branch](https://github.com/<owner>/<repo>/tree/<branch>), getting owner/repo from `git remote get-url origin`. If not pushed, write "(local only)" and link the worktree folder as a file path instead.
+- Commits: [abc1234](https://github.com/<owner>/<repo>/commit/<full-sha>).
+- PRs / issues: [#123](https://github.com/<owner>/<repo>/pull/123) or [#45](https://github.com/<owner>/<repo>/issues/45).
+- Web pages, dashboards, artifacts, local servers: [short label](https://...) (or http://... for local servers). Never a bare or backticked URL.
+- A URL the user must copy, paste, or open (setup steps, "paste this into…", dev server addresses) is still a link, with the full URL as its text: [http://127.0.0.1:5733/](http://127.0.0.1:5733/). Never `http://...` in backticks, even inside numbered steps.
+- Images / video / audio: ![alt](/absolute/path.png).
+- Never put a link inside backticks or a code block; that kills the link. Keep commands and code in code spans, and link what they refer to separately.
+- Keep link text short (file name, branch name, `#123`, thread title).
 
-### Update submodules
-
-Update all submodules (Anthropic and Matt Pocock skills):
-```bash
-git submodule update --remote
-git add .gitmodules skills/anthropics-skills/ skills/mattpocock-skills/
-git commit -m "Update skills submodules"
-```
-
-Or update a single submodule:
-```bash
-cd skills/anthropics-skills && git pull origin main && cd ../..
-# or
-cd skills/mattpocock-skills && git pull origin main && cd ../..
-```
-
-### Test a skill before committing
-
-Use the skill in a Claude Code session. Verify it works as expected, then commit with a clear message documenting the skill's purpose.
-
-## Installed Skills
-
-- **academic-humanizer** — Polish academic writing (papers, proposals) while preserving citations and evidence
-- **markitdown-converter** — Convert PDFs, Word docs, Excel, PowerPoint, HTML to markdown
-- **anthropics-skills/** — Official Anthropic skills (pdf, pptx, xlsx, docx, skill-creator, and 13+ more)
-- **mattpocock-skills/** — Matt Pocock's community skills collection (TypeScript, debugging, testing utilities, and more)
-
-See README.md for full skill details and usage.
-
-## Architecture Notes
-
-### Skill Discovery
-Skills in `skills/` with a `SKILL.md` file are auto-discovered by Claude Code. The `name:` field in frontmatter determines the slash command (e.g., `name: pdf` → `/pdf`).
-
-### Plugin System
-Custom plugins (caveman, agent-skills) are configured in settings.json's `enabledPlugins` and `extraKnownMarketplaces`. This allows extending Claude Code with external plugin repositories.
-
-### Hooks
-SessionStart hook activates caveman mode on every session (writing `.caveman-mode-active` file). Supports different intensity levels: lite, full, ultra.
-
-### Submodules
-Four git submodules provide external skill collections and plugin marketplaces:
-
-**Skills:**
-- **skills/anthropics-skills/** — https://github.com/anthropics/skills
-- **skills/mattpocock-skills/** — https://github.com/mattpocock/skills
-
-**Plugin Marketplaces:**
-- **plugins/marketplaces/caveman/** — https://github.com/JuliusBrussee/caveman
-- **plugins/marketplaces/addy-agent-skills/** — https://github.com/addyosmani/agent-skills
-- **plugins/marketplaces/anthropic-agent-skills/** — https://github.com/anthropics/skills
-
-Update all submodules with `git submodule update --remote` or update individually with `cd <path> && git pull origin main`.
-
-## What's Git-Ignored
-
-- Logs, cache, and session history
-- Daemon state and runtime files
-- IDE metadata
-- Plugin cache
-- Temporary files and backups
-- `.env.local`, `.secrets`, and sensitive files
-
-See `.gitignore` for the full list.
-
-## When Cloning to a New Machine
-
-Full setup with all skills and plugins:
-```bash
-git clone --recursive https://github.com/Kritarth-Dandapat/.claude.git ~/.claude
-cd ~/.claude
-pipx install markitdown
-```
-
-Restart Claude Code — settings, skills, and plugins auto-load.
-
-The `--recursive` flag clones all 5 submodules:
-- skills/anthropics-skills
-- skills/mattpocock-skills
-- plugins/marketplaces/caveman
-- plugins/marketplaces/addy-agent-skills
-- plugins/marketplaces/anthropic-agent-skills
-
-Without `--recursive`, you'll need to run `git submodule update --init --recursive` after cloning.
-
-For server/headless setups, steps 1–3 work without a GUI.
-
-## When Adding Changes
-
-**Skills**: Include a clear SKILL.md with the skill's purpose and usage instructions. Test before committing.
-
-**Settings**: Update settings.json with new hooks, plugins, or configurations. Document the change in commit message if non-obvious.
-
-**Dependencies**: If adding a skill that requires new tools (e.g., a Python library), document installation in this file and in the skill's SKILL.md.
+Example:
+- Bad: Ran `pnpm test` on `src/Sidebar.tsx:42` (`fix/nav`, `abc1234`), thread `fb4195f7`.
+- Good: Ran `pnpm test` on [Sidebar.tsx:42](/abs/path/src/Sidebar.tsx:42) ([fix/nav](https://github.com/org/repo/tree/fix/nav), [abc1234](https://github.com/org/repo/commit/abc1234def567890abcdef1234567890abcdef12)), thread [Fix nav](t3-thread://v2/env-id/fb4195f7).
+<!-- t3-links:end -->

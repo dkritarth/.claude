@@ -13,7 +13,6 @@ model_display="$model"
 # Extract JSON from stdin
 context_pct="?"
 context_pct_num=0
-caveman_status="off"
 permission_mode="?"
 
 if [ ! -t 0 ]; then
@@ -21,24 +20,6 @@ if [ ! -t 0 ]; then
 
   # Extract context usage % (try both possible field names)
   context_pct=$(echo "$input" | jq -r '.context_window.used_percentage // .context_usage_percent // "?"' 2>/dev/null) || context_pct="?"
-
-  # Extract caveman mode (try multiple sources)
-  caveman_status=$(echo "$input" | jq -r '.caveman_mode // .harness.caveman_mode // empty' 2>/dev/null)
-  if [ -z "$caveman_status" ]; then
-    caveman_status="${CAVEMAN_MODE}"
-  fi
-  # Check marker file
-  if [ -z "$caveman_status" ] || [ "$caveman_status" = "off" ]; then
-    if [ -f ~/.claude/.caveman-mode-active ]; then
-      caveman_status=$(cat ~/.claude/.caveman-mode-active 2>/dev/null)
-    fi
-  fi
-  # Check settings.json for caveman config
-  if [ -z "$caveman_status" ] || [ "$caveman_status" = "off" ]; then
-    caveman_status=$(jq -r '.caveman.mode // empty' ~/.claude/settings.json 2>/dev/null)
-  fi
-  # Last resort default
-  caveman_status="${caveman_status:-off}"
 
   # Extract permission mode and cost
   permission_mode=$(echo "$input" | jq -r '.permission_mode // "?"' 2>/dev/null) || permission_mode="?"
@@ -61,15 +42,6 @@ elif [ "$context_pct_num" -ge 60 ]; then
 else
   context_colored="${GREEN}${context_pct}%${RESET}"
 fi
-
-# Color caveman status
-case "$caveman_status" in
-  off) caveman_colored="${RESET}off${RESET}" ;;
-  lite) caveman_colored="${YELLOW}lite${RESET}" ;;
-  full) caveman_colored="${GREEN}full${RESET}" ;;
-  ultra) caveman_colored="${RED}ultra${RESET}" ;;
-  *) caveman_colored="${caveman_status}" ;;
-esac
 
 # Format permission mode display (full name)
 case "$permission_mode" in
@@ -105,5 +77,5 @@ if [ -n "$session_cost" ]; then
   cost_colored=" Cost:\$${session_cost}"
 fi
 
-# Format: Model | Mem:NN% | Caveman:X | Effort:X
-echo -e "${model_display} | Mem:${context_colored} | Caveman:${caveman_colored}${effort_colored}"
+# Format: Model | Mem:NN% | Effort:X
+echo -e "${model_display} | Mem:${context_colored}${effort_colored}"

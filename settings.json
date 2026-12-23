@@ -1,16 +1,4 @@
 {
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "echo 'full' > ~/.claude/.caveman-mode-active 2>/dev/null || true"
-          }
-        ]
-      }
-    ]
-  },
   "enableWorkflows": true,
   "statusLine": {
     "type": "command",
@@ -18,16 +6,9 @@
     "refreshInterval": 2
   },
   "enabledPlugins": {
-    "caveman@caveman": true,
     "agent-skills@addy-agent-skills": true
   },
   "extraKnownMarketplaces": {
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
-      }
-    },
     "anthropic-agent-skills": {
       "source": {
         "source": "github",
